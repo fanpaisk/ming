@@ -1,0 +1,23 @@
+curl https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer sk-954b89ed48fd4fde9250cc6d03cb70e2" \
+  -d '{
+    "model": "qwen-max",
+    "messages": [
+      {"role": "system", "content": "You are a helpful assistant."},
+      {"role": "user", "content": "Hello! 我是帅地的粉丝，我想测试一下真正的通义千问最大模型。"}
+    ],
+    "stream": false
+  }'
+
+  curl https://api.loveyouai.cn/v1/chat/completions \
+    -H "Content-Type: application/json" \
+    -H "Authorization: Bearer sk-ryszNiDzEeQIvs4UtkLhmbe54jSxEk8kJWTPHyT0sw2bPjTb" \
+    -d '{
+      "model": "gpt-4o",
+      "messages": [
+        {"role": "system", "content": "You are a helpful assistant."},
+        {"role": "user", "content": "Hello!"}
+      ],
+      "stream": false
+    }'

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>命图 | 星盘解读系统</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Destiny Interface / Frontend Prototype</p>
+          <h1>让命盘生成、AI 解读与报告呈现成为一段连贯体验</h1>
+          <p class="hero-text">
+            从基础信息录入到星盘可视化，再到大模型生成解读报告，整条前端链路一次成型，便于后续接入真实接口。
+          </p>
+        </div>
+        <div class="hero-orbit">
+          <div class="planet planet-a"></div>
+          <div class="planet planet-b"></div>
+          <div class="planet planet-c"></div>
+          <div class="orbit orbit-a"></div>
+          <div class="orbit orbit-b"></div>
+          <div class="orbit orbit-c"></div>
+        </div>
+      </header>
+
+      <main class="dashboard">
+        <section class="panel intake-panel">
+          <div class="panel-head">
+            <span>Step 01</span>
+            <h2>输入基础信息</h2>
+          </div>
+
+          <form id="fortune-form" class="fortune-form">
+            <label>
+              <span>名字</span>
+              <input id="name" name="name" type="text" placeholder="例如：林知夏" required />
+            </label>
+            <label>
+              <span>出生地点</span>
+              <input id="birthplace" name="birthplace" type="text" placeholder="例如：杭州" required />
+            </label>
+            <label>
+              <span>出生年月</span>
+              <input id="birthdate" name="birthdate" type="date" required />
+            </label>
+            <label>
+              <span>出生时段</span>
+              <select id="birthtime" name="birthtime" required>
+                <option value="">请选择时段</option>
+                <option value="子时">子时 23:00 - 01:00</option>
+                <option value="丑时">丑时 01:00 - 03:00</option>
+                <option value="寅时">寅时 03:00 - 05:00</option>
+                <option value="卯时">卯时 05:00 - 07:00</option>
+                <option value="辰时">辰时 07:00 - 09:00</option>
+                <option value="巳时">巳时 09:00 - 11:00</option>
+                <option value="午时">午时 11:00 - 13:00</option>
+                <option value="未时">未时 13:00 - 15:00</option>
+                <option value="申时">申时 15:00 - 17:00</option>
+                <option value="酉时">酉时 17:00 - 19:00</option>
+                <option value="戌时">戌时 19:00 - 21:00</option>
+                <option value="亥时">亥时 21:00 - 23:00</option>
+              </select>
+            </label>
+
+            <button type="submit" class="primary-btn">生成星盘</button>
+          </form>
+        </section>
+
+        <section class="panel chart-panel">
+          <div class="panel-head">
+            <span>Step 02</span>
+            <h2>星盘生成</h2>
+          </div>
+
+          <div id="chart-placeholder" class="empty-state">
+            <p>录入信息后，这里会生成专属星盘结构与性格关键词。</p>
+          </div>
+
+          <div id="chart-view" class="chart-view hidden">
+            <div class="chart-meta">
+              <div>
+                <p class="meta-label">命主</p>
+                <p id="profile-name" class="meta-value"></p>
+              </div>
+              <div>
+                <p class="meta-label">命宫落点</p>
+                <p id="profile-house" class="meta-value"></p>
+              </div>
+              <div>
+                <p class="meta-label">核心气质</p>
+                <p id="profile-theme" class="meta-value"></p>
+              </div>
+            </div>
+            <div class="chart-stage">
+              <svg id="chart-svg" viewBox="0 0 440 440" aria-label="星盘图"></svg>
+            </div>
+            <div id="chip-list" class="chip-list"></div>
+            <button id="interpret-btn" type="button" class="secondary-btn">调用大模型解读</button>
+          </div>
+        </section>
+
+        <section class="panel report-panel">
+          <div class="panel-head">
+            <span>Step 03</span>
+            <h2>AI 解读报告</h2>
+          </div>
+
+          <div id="report-placeholder" class="empty-state compact">
+            <p>点击解读后，这里会出现加载动画与最终报告。</p>
+          </div>
+
+          <div id="loading-state" class="loading-state hidden" aria-live="polite">
+            <div class="loading-sigil">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+            <div>
+              <p class="loading-title">命盘正在被大模型拆解</p>
+              <p class="loading-text">正在分析能量分布、人格节律与未来阶段建议...</p>
+            </div>
+          </div>
+
+          <article id="report-card" class="report-card hidden">
+            <div class="report-top">
+              <p id="report-title" class="report-title"></p>
+              <p id="report-subtitle" class="report-subtitle"></p>
+            </div>
+            <div id="report-sections" class="report-sections"></div>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
+
